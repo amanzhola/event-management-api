@@ -1,14 +1,30 @@
-var builder = WebApplication.CreateBuilder(args);
+using EventManagement.Api.Exceptions;
+using EventManagement.Api.Services;
 
-// Add services to the container.
+var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 
+builder.Services.AddSingleton<
+    IEventService,
+    EventService>();
+
+builder.Services.AddProblemDetails();
+
+builder.Services.AddExceptionHandler<
+    GlobalExceptionHandler>();
+
+builder.Services.AddEndpointsApiExplorer();
+
+builder.Services.AddSwaggerGen();
+
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+app.UseExceptionHandler();
 
-app.UseAuthorization();
+app.UseSwagger();
+
+app.UseSwaggerUI();
 
 app.MapControllers();
 
